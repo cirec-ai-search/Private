@@ -1,0 +1,43 @@
+# Environment files — NEVER commit these
+.env
+.env.local
+.env.production
+deploy/.env.production
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Node
+node_modules/
+.next/
+frontend/.next/
+
+# Docker volumes (local data)
+postgres_data/
+es_data/
+chroma_data/
+
+# Uploads
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+backend/venv311/
+**/venv*/
+**/node_modules/
+**/.next/
+
+Archive/
+chroma_db/

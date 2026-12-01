@@ -1,0 +1,27 @@
+INFO:     Will watch for changes in these directories: ['C:\\Projects\\chem-platform\\backend']
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [21324] using WatchFiles
+INFO:     Started server process [25884]
+INFO:     Waiting for application startup.
+2026-09-12 21:05:04,021 INFO root: Starting application… Initialising DB
+2026-09-12 21:05:04,173 INFO root: DB initialised successfully.
+INFO:     Application startup complete.
+2026-09-12 21:06:03,842 ERROR chromadb.telemetry.posthog: Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+o quit)
+INFO:     Started reloader process [36064] using WatchFiles
+INFO:     Started server process [22856]
+INFO:     Waiting for application startup.
+2026-09-12 21:06:08,049 INFO root: Starting application… Initialising DB
+2026-09-12 21:06:08,219 INFO root: DB initialised successfully.
+INFO:     Application startup complete.
+INFO:     Started server process [3616]
+INFO:     Waiting for application startup.
+2026-09-13 09:50:54,492 INFO root: Starting application… Initialising DB
+22026-09-13 09:50:54,656 INFO root: DB initialised successfully.
+INFO:     Application startup complete.
+ERROR:    [Errno 10048] error while attempting to bind on address ('127.0.>>> MAIN.PY LOADED <<<
+>>> IMPORTING ROUTERS <<<
+>>> ROUTERS IMPORTED OK <<<
+INFO:     127.0.0.1:59458 - "GET /api/docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59458 - "GET /api/openapi.json HTTP/1.1" 200 OK
+2026-09-13 10:04:42,341 ERROR chromadb.telemetry.posthog: Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given

@@ -1,0 +1,5 @@
+curl -X POST "http://127.0.0.1:8000/api/articles/upload-txt" \
+  -H "Authorization: Bearer YOUR_TOKEN_HERE" \
+  -F "file=@article.txt" \
+  -F "title=My First Upload" \
+  -F "category=General"

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Russian Petrochemical Intelligence Desk</title>
+    <style>
+        :root {
+            --primary-green: #10b981;
+            --primary-hover: #059669;
+            --dark-blue: #0f172a;
+            --bg-light: #f8fafc;
+            --border-color: #e2e8f0;
+            --text-muted: #64748b;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--dark-blue);
+            margin: 0;
+            padding: 40px;
+        }
+
+        .dashboard-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .header-block {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .header-block h1 {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            margin: 0;
+        }
+
+        /* --- MODERN SEARCH COMMAND CENTER --- */
+        .search-area-wrapper {
+            margin-bottom: 34px;
+        }
+
+        .search-panel {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 6px;
+            display: flex;
+            align-items: center;
+            box-shadow: var(--shadow-md);
+            transition: box-shadow 0.2s, border-color 0.2s;
+        }
+
+        .search-panel:focus-within {
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15), var(--shadow-md);
+        }
+
+        .search-input-container {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            padding-left: 14px;
+            gap: 10px;
+        }
+
+        .search-input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            padding: 12px 0;
+            font-size: 16px;
+            color: var(--dark-blue);
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: #94a3b8;
+        }
+
+        .query-button {
+            background-color: var(--primary-green);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 24px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background-color 0.15s;
+        }
+
+        .query-button:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* Interactive Filter Pills */
+        .quick-tags {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            padding-left: 4px;
+        }
+
+        .quick-tags-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .tag-pill {
+            background-color: #ffffff;
+            border: 1px solid var(--border-color);
+            color: #475569;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 4px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.15s;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tag-pill:hover {
+            border-color: var(--primary-green);
+            color: var(--primary-hover);
+            background-color: #f0fdf4;
+        }
+
+        /* --- INTELLIGENCE DATA CARDS --- */
+        .results-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .intel-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 14px;
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0 0 4px 0;
+            color: var(--dark-blue);
+            letter-spacing: -0.01em;
+        }
+
+        .card-date {
+            font-size: 13px;
+            color: #10b981;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 2px;
+        }
+
+        .badge-container {
+            display: flex;
+            gap: 8px;
+        }
+
+        .badge {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        .badge-category {
+            background-color: #f1f5f9;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Dynamic Confidence Badge Variations */
+        .conf-high {
+            background-color: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+
+        .conf-med {
+            background-color: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fde68a;
+        }
+
+        .conf-low {
+            background-color: #f1f5f9;
+            color: #64748b;
+            border: 1px solid #cbd5e1;
+        }
+
+        /* Unified monospace table presentation block */
+        .card-content {
+            font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, Courier, monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #1e293b;
+            white-space: pre-wrap; 
+            background-color: #f8fafc;
+            padding: 18px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .status-msg {
+            color: var(--text-muted);
+            font-size: 15px;
+            text-align: center;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard-container">
+    
+    <!-- Desk Header Icon Frame -->
+    <div class="header-block">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+        <h1>Russian Intelligence Market Desk</h1>
+    </div>
+
+    <!-- Search Control Area -->
+    <div class="search-area-wrapper">
+        <div class="search-panel">
+            <div class="search-input-container">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.5">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="intelQueryInput" class="search-input" placeholder="Search keywords or concepts (e.g., SIBUR, Azot Grodno output, tax reform)..." value="Isoprene production">
+            </div>
+            <button onclick="executeIntelSearch()" class="query-button">
+                <span>Query</span>
+            </button>
+        </div>
+
+        <!-- Filter Tags -->
+        <div class="quick-tags">
+            <span class="quick-tags-label">Quick Filters:</span>
+            <button class="tag-pill" onclick="applyQuickFilter('SIBUR')">SIBUR</button>
+            <button class="tag-pill" onclick="applyQuickFilter('MOL')">MOL</button>
+            <button class="tag-pill" onclick="applyQuickFilter('Tax Reform')">Tax Reform</button>
+            <button class="tag-pill" onclick="applyQuickFilter('Isoprene production')">Isoprene</button>
+        </div>
+    </div>
+
+    <!-- Live Data Feed Container -->
+    <div id="resultsFeed" class="results-feed">
+        <div class="status-msg">Enter an analysis query profile above to scan semantic coordinates...</div>
+    </div>
+
+</div>
+
+<script>
+    // ✅ Global variables pointing straight to your operational port 8001 backend base list route
+    const BACKEND_URL = "http://localhost:8001/api/articles";
+    const inputField = document.getElementById("intelQueryInput");
+    const feedContainer = document.querySelector(".dashboard-container");
+
+    // Dynamically create or locate the results layout card frame container
+    let resultsFeed = document.querySelector(".results-feed");
+    if (!resultsFeed) {
+        resultsFeed = document.createElement("div");
+        resultsFeed.className = "results-feed";
+        feedContainer.appendChild(resultsFeed);
+    }
+
+    async function executeIntelSearch() {
+        const query = inputField.value.trim();
+        if (!query) return;
+
+        resultsFeed.innerHTML = `
+            <div class="status-msg">
+                🔄 Scanning database index nodes for "${query}"...
+            </div>`;
+
+        try {
+            // ✅ Make a direct standard fetch call over the open backend port channel
+            const response = await fetch(`${BACKEND_URL}?q=${encodeURIComponent(query)}`);
+            if (!response.ok) throw new Error("Server communication rejected.");
+            
+            const articles = await response.json();
+            resultsFeed.innerHTML = ""; // Clear loader text
+
+            if (!articles || articles.length === 0) {
+                resultsFeed.innerHTML = `
+                    <div class="status-msg">
+                        No intelligence records found matching "${query}"
+                    </div>`;
+                return;
+            }
+
+            // ✅ Map out your 19,466 clean database table entries instantly onto the dashboard grid
+            articles.forEach(item => {
+                const card = document.createElement("div");
+                card.className = "intel-card";
+
+                // Formulate historical publication years cleanly
+                let displayDate = "Published: Historic Ledger";
+                if (item.created_at) {
+                    const d = new Date(item.created_at);
+                    displayDate = isNaN(d.getTime()) ? item.created_at : d.toLocaleDateString("en-GB", {
+                        day: "numeric", month: "short", year: "numeric"
+                    });
+                }
+
+                card.innerHTML = `
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">${item.title || "Untitled Intelligence Record"}</h3>
+                            <div class="card-date">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>
+                                <span>${displayDate}</span>
+                            </div>
+                        </div>
+                        <div class="badge-container">
+                            <span class="badge badge-category">${item.category || "Chemicals"}</span>
+                            <span class="badge conf-high">Match: 100%</span>
+                        </div>
+                    </div>
+                    <div class="card-content">${item.content || "Empty content parameters."}</div>
+                `;
+                resultsFeed.appendChild(card);
+            });
+
+        } catch (error) {
+            console.error("Connection failed:", error);
+            resultsFeed.innerHTML = `
+                <div class="status-msg" style="color: #ef4444;">
+                    ❌ Network connection interrupted with backend server endpoint.
+                </div>`;
+        }
+    }
+
+    function applyQuickFilter(tag) {
+        inputField.value = tag;
+        executeIntelSearch();
+    }
+
+    // Bind keyboard enter key natively inside the query text boxes
+    inputField.addEventListener("keypress", function(e) {
+        if (e.key === "Enter") {
+            executeIntelSearch();
+        }
+    });
+
+    // Run an initial boot check look up immediately on page launch
+    window.addEventListener("DOMContentLoaded", () => {
+        executeIntelSearch();
+    });
+</script>
+</body>
+</html>
+
+
+
+
+

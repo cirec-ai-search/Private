@@ -1,0 +1,44 @@
+import os
+import csv
+import psycopg
+
+CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
+CSV_MANIFEST_PATH = os.path.join(CURRENT_DIR, "article_manifest.csv")
+DB_URL = "postgresql://chemuser:Steph081006*@127.0.0.1:5434/chemdb"
+
+def sync_all_metadata():
+    with open(CSV_MANIFEST_PATH, mode="r", encoding="utf-8-sig", errors="ignore") as f:
+        rows = [r for r in csv.DictReader(f) if r.get("filename", "").strip()]
+
+    print(f"Syncing metadata for {len(rows)} articles by filename...")
+    with psycopg.connect(DB_URL) as conn:
+        with conn.cursor() as cur:
+            params = []
+            for r in rows:
+                filename = r.get("filename", "").strip()
+                article_no = (r.get("article_no") or r.get("id") or "").strip()
+                title = (r.get("title") or "").strip() or filename
+                issue_no = (r.get("issue_no") or "").strip()
+                posted_date = (r.get("posted_date") or "").strip()
+                month = (r.get("month") or "").strip()
+                year_raw = (r.get("year") or "0").strip()
+                year = int(year_raw) if year_raw.isdigit() else 0
+                url = (r.get("url") or "").strip()
+                params.append((article_no, title, issue_no, posted_date, month, year, url, filename))
+
+            cur.executemany("""
+                UPDATE public.article_chunks
+                SET article_id = %s,
+                    title = %s,
+                    issue_no = %s,
+                    posted_date_raw = %s,
+                    month = %s,
+                    year = %s,
+                    url = %s
+                WHERE filename = %s;
+            """, params)
+        conn.commit()
+    print("Done! All titles, issue numbers, months, and years updated.")
+
+if __name__ == "__main__":
+    sync_all_metadata()
